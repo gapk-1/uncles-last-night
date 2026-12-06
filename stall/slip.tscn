@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stall/slip.gd" id="script"]
+
+[ext_resource type="FontFile" path="res://ui/kalam-latin-400-normal.woff2" id="hand"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.8, 0.73, 0.58, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="clip"]
+albedo_color = Color(0.27, 0.26, 0.22, 1)
+metallic = 0.54
+roughness = 0.49
+
+[sub_resource type="BoxMesh" id="sheet"]
+material = SubResource("paper")
+size = Vector3(0.146, 0.156, 0.0016)
+
+[sub_resource type="BoxMesh" id="clipmesh"]
+material = SubResource("clip")
+size = Vector3(0.033, 0.017, 0.005)
+
+[node name="Slip" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+mesh = SubResource("sheet")
+position = Vector3(0, 0, 0)
+
+[node name="Clip" type="MeshInstance3D" parent="."]
+mesh = SubResource("clipmesh")
+position = Vector3(0, 0.077, 0.002)
+
+[node name="Writing" type="Label3D" parent="."]
+position = Vector3(-0.061, 0.057, 0.0017)
+rotation = Vector3(0, 0, -0.027)
+horizontal_alignment = 0
+vertical_alignment = 0
+font = ExtResource("hand")
+font_size = 34
+pixel_size = 0.00055
+outline_size = 0
+modulate = Color(0.15, 0.095, 0.051, 1)
+width = 219
+autowrap_mode = 3
+texture_filter = 2

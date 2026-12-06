@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stall/counter.gd" id="script"]
+[ext_resource type="PackedScene" path="res://stall/glass.tscn" id="glass"]
+[ext_resource type="PackedScene" path="res://stall/kettle.tscn" id="kettle"]
+[ext_resource type="PackedScene" path="res://stall/jar.tscn" id="jar"]
+[ext_resource type="PackedScene" path="res://stall/bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://stall/slip.tscn" id="slip"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/pour.ogg" id="pour"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hiss.ogg" id="hiss"]
+
+[sub_resource type="StandardMaterial3D" id="tray"]
+albedo_color = Color(0.39, 0.37, 0.31, 1)
+metallic = 0.57
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="tea"]
+albedo_color = Color(0.52, 0.254, 0.104, 1)
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="steam"]
+albedo_color = Color(0.76, 0.7, 0.61, 0.2)
+transparency = 1
+shading_mode = 0
+billboard_mode = 3
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="CylinderMesh" id="pipe"]
+material = SubResource("tea")
+top_radius = 0.0025
+bottom_radius = 0.0025
+height = 1
+radial_segments = 6
+rings = 0
+
+[sub_resource type="MultiMesh" id="pull_stream"]
+transform_format = 1
+instance_count = 12
+mesh = SubResource("pipe")
+custom_aabb = AABB(-0.3, 0.0, -0.2, 0.6, 0.65, 0.4)
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("steam")
+size = Vector2(0.036, 0.036)
+
+[sub_resource type="Gradient" id="steam_fade"]
+offsets = PackedFloat32Array(0, 0.23, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[sub_resource type="BoxShape3D" id="hit"]
+size = Vector3(0.17, 0.14, 0.19)
+
+[sub_resource type="AudioStreamPlaylist" id="pour_loop"]
+loop = true
+stream_count = 1
+stream_0 = ExtResource("pour")
+
+[sub_resource type="BoxMesh" id="traybase"]
+material = SubResource("tray")
+size = Vector3(0.216, 0.014, 0.151)
+
+[sub_resource type="BoxMesh" id="trayfront"]
+material = SubResource("tray")
+size = Vector3(0.216, 0.018, 0.007)
+
+[sub_resource type="BoxMesh" id="trayleft"]
+material = SubResource("tray")
+size = Vector3(0.007, 0.018, 0.138)
+
+[node name="Counter" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("script")
+
+[node name="Kettle" parent="." instance=ExtResource("kettle")]
+position = Vector3(0.5, 1.03, 1.1)
+
+[node name="Sugar" parent="." instance=ExtResource("jar")]
+position = Vector3(-0.45, 0.957, 1.02)
+extra = "sugar"
+
+[node name="Ginger" parent="." instance=ExtResource("jar")]
+position = Vector3(-0.7, 0.957, 1.02)
+extra = "ginger"
+
+[node name="Milk" parent="." instance=ExtResource("jar")]
+position = Vector3(-0.95, 0.957, 1.02)
+extra = "milk"
+
+[node name="Bell" parent="." instance=ExtResource("bell")]
+position = Vector3(0.66, 0.955, -1.3)
+
+[node name="Slip" parent="." instance=ExtResource("slip")]
+position = Vector3(0.02, 1.2, 1.235)
+rotation = Vector3(0, 3.141593, -0.045)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Use" type="Area3D" parent="."]
+position = Vector3(0.16, 1.019, 0.999)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+shape = SubResource("hit")
+
+[node name="Spot" type="Node3D" parent="."]
+position = Vector3(0.16, 0.957, 1.02)
+
+[node name="Glass" parent="Spot" instance=ExtResource("glass")]
+
+[node name="Spare" parent="Spot" instance=ExtResource("glass")]
+visible = false
+cools = false
+
+[node name="Rim" type="Marker3D" parent="Spot"]
+position = Vector3(0, 0.1, 0)
+
+[node name="Stream" type="MultiMeshInstance3D" parent="Spot"]
+visible = false
+cast_shadow = 0
+multimesh = SubResource("pull_stream")
+
+[node name="Steam" type="CPUParticles3D" parent="Spot"]
+emitting = false
+amount = 11
+lifetime = 0.68
+one_shot = true
+explosiveness = 0.36
+mesh = SubResource("puff")
+direction = Vector3(0, 1, 0)
+spread = 24
+gravity = Vector3(0, 0.2, 0)
+initial_velocity_min = 0.11
+initial_velocity_max = 0.23
+scale_amount_min = 0.48
+scale_amount_max = 1.2
+color_ramp = SubResource("steam_fade")
+cast_shadow = 0
+
+[node name="Pour" type="AudioStreamPlayer3D" parent="Spot"]
+stream = SubResource("pour_loop")
+unit_size = 0.7
+max_distance = 5
+volume_db = -9
+
+[node name="Hiss" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("hiss")
+unit_size = 0.7
+max_distance = 5
+volume_db = -8
+position = Vector3(0.16, 0.957, 1.02)
+
+[node name="Carry" type="Node3D" parent="."]
+visible = false
+
+[node name="Tray" type="Node3D" parent="."]
+position = Vector3(0.96, 0.957, -1.3)
+
+[node name="TrayBase" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("traybase")
+position = Vector3(0, 0.007, 0)
+
+[node name="TrayFront" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("trayfront")
+position = Vector3(0, 0.019, -0.072)
+
+[node name="TrayBack" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("trayfront")
+position = Vector3(0, 0.019, 0.072)
+
+[node name="TrayLeft" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("trayleft")
+position = Vector3(-0.104, 0.019, 0)
+
+[node name="TrayRight" type="MeshInstance3D" parent="Tray"]
+mesh = SubResource("trayleft")
+position = Vector3(0.104, 0.019, 0)
+
+[node name="First" parent="Tray" instance=ExtResource("glass")]
+position = Vector3(-0.057, 0.014, -0.025)
+cools = false
+
+[node name="Second" parent="Tray" instance=ExtResource("glass")]
+position = Vector3(0.03, 0.014, -0.025)
+cools = false
+
+[node name="Third" parent="Tray" instance=ExtResource("glass")]
+position = Vector3(-0.008, 0.014, 0.04)
+cools = false
+
+[connection signal="poured" from="Kettle" to="." method="_on_poured"]
+
+[connection signal="requested" from="Sugar" to="." method="_on_jar_requested"]
+
+[connection signal="added" from="Sugar" to="." method="_on_extra_added"]
+
+[connection signal="requested" from="Ginger" to="." method="_on_jar_requested"]
+
+[connection signal="added" from="Ginger" to="." method="_on_extra_added"]
+
+[connection signal="requested" from="Milk" to="." method="_on_jar_requested"]
+
+[connection signal="added" from="Milk" to="." method="_on_extra_added"]

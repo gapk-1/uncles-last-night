@@ -1,0 +1,93 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cpngd3k55obe4"
+path="res://.godot/imported/strip.glb-4c3f25f5fd4f3d5e79b363093d9c64be.scn"
+
+[deps]
+
+source_file="res://outside/models/strip.glb"
+dest_files=["res://.godot/imported/strip.glb-4c3f25f5fd4f3d5e79b363093d9c64be.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"bush": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/bush.tres",
+"use_external/path": "res://outside/materials/bush.tres"
+},
+"concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/concrete.tres",
+"use_external/path": "res://outside/materials/concrete.tres"
+},
+"grass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/grass.tres",
+"use_external/path": "res://outside/materials/grass.tres"
+},
+"gravel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/gravel.tres",
+"use_external/path": "res://outside/materials/gravel.tres"
+},
+"rail": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/rail.tres",
+"use_external/path": "res://outside/materials/rail.tres"
+},
+"sleeper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/sleeper.tres",
+"use_external/path": "res://outside/materials/sleeper.tres"
+},
+"tree1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/tree1.tres",
+"use_external/path": "res://outside/materials/tree1.tres"
+},
+"tree2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/tree2.tres",
+"use_external/path": "res://outside/materials/tree2.tres"
+},
+"wire": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://outside/materials/wire.tres",
+"use_external/path": "res://outside/materials/wire.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

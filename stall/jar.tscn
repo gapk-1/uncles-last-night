@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/kalam-latin-400-normal.woff2" id="hand"]
+
+[ext_resource type="Script" path="res://stall/jar.gd" id="script"]
+
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/stir.ogg" id="stir"]
+
+[sub_resource type="StandardMaterial3D" id="tin"]
+albedo_color = Color(0.43, 0.42, 0.37, 1)
+metallic = 0.46
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.71, 0.65, 0.51, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="label"]
+material = SubResource("paper")
+size = Vector3(0.092, 0.035, 0.003)
+
+[sub_resource type="SphereMesh" id="bowl"]
+material = SubResource("tin")
+radius = 0.017
+height = 0.009
+radial_segments = 24
+rings = 10
+
+[sub_resource type="BoxMesh" id="stem"]
+material = SubResource("tin")
+size = Vector3(0.105, 0.005, 0.008)
+
+[sub_resource type="BoxShape3D" id="hit"]
+size = Vector3(0.155, 0.17, 0.152)
+
+[node name="Jar" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+mesh = SubResource("label")
+position = Vector3(0, 0.065, -0.094)
+scale = Vector3(1.15, 1.3, 1)
+
+[node name="Label" type="Label3D" parent="."]
+position = Vector3(0, 0.065, -0.097)
+rotation = Vector3(0, 3.141593, 0)
+font = ExtResource("hand")
+font_size = 40
+pixel_size = 0.00056
+outline_size = 0
+modulate = Color(0.116, 0.073, 0.041, 1)
+texture_filter = 2
+
+[node name="Spoon" type="Node3D" parent="."]
+position = Vector3(0, 0.106, 0)
+rotation = Vector3(0, 0, -0.436332)
+
+[node name="Bowl" type="MeshInstance3D" parent="Spoon"]
+mesh = SubResource("bowl")
+position = Vector3(-0.035, 0, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Spoon"]
+mesh = SubResource("stem")
+position = Vector3(0.023, 0.002, 0)
+
+[node name="Use" type="Area3D" parent="."]
+position = Vector3(0, 0.078, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+shape = SubResource("hit")
+
+[node name="Stir" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("stir")
+unit_size = 0.7
+max_distance = 5
+volume_db = -8

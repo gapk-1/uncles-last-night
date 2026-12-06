@@ -1,0 +1,38 @@
+people and their animations are microsoft rocketbox (mit) github.com/microsoft/Microsoft-Rocketbox
+smoke is from kenneys particle pack (cc0)
+voice is espeak-ng
+
+textures are from polyhaven.com and ambientcg.com (cc0)
+fonts are kalam by indian type foundry and dotgothic16 by fontworks (ofl)
+
+sounds, all cc0
+https://freesound.org/s/397799/ jacekksiazek
+https://freesound.org/s/263639/ Alcappuccino
+https://freesound.org/s/213891/ peridactyloptrix
+https://freesound.org/s/737619/ AshruKumarsEye
+https://freesound.org/s/371277/ goulven
+https://freesound.org/s/871465/ harrisonlace
+https://freesound.org/s/684835/ egovind
+https://freesound.org/s/188240/ gadzooks
+https://freesound.org/s/221515/ AlaskaRobotics
+https://freesound.org/s/658711/ tlabrant1
+https://freesound.org/s/404922/ squidge316
+https://freesound.org/s/221528/ unfa
+https://freesound.org/s/50723/ RutgerMuller
+https://freesound.org/s/394036/ glock102020202
+https://freesound.org/s/17502/ Jace
+https://freesound.org/s/82827/ cognito perceptu
+https://freesound.org/s/725203/ zombieallen
+https://freesound.org/s/181774/ keweldog
+https://freesound.org/s/656608/ ValentinPetiteau
+https://freesound.org/s/727978/ Darklitstudio
+https://freesound.org/s/556717/ NachtmahrTV
+https://freesound.org/s/363086/ TheWoodlandNomad
+https://freesound.org/s/851760/ JoelMcDaniel
+https://freesound.org/s/815606/ squarfington
+https://freesound.org/s/233049/ LukeUPF
+https://freesound.org/s/724709/ 9voltplasma
+
+props are from polyhaven.com (cc0)
+propane_tank brass_pot_01 brass_pot_02 brass_pan_01 vintage_suitcase can_rusted pot_enamel_01 wall_clock korean_fire_extinguisher_01 wooden_crate_01 cardboard_box_01 boombox metal_jerrycan_green cement_bag trashbag utility_box_01 folding_wooden_stool wooden_bucket_02 metal_toolbox metal_trash_can
+the trees are cutouts of jacaranda_tree, also polyhaven

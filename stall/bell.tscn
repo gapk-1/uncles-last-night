@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stall/bell.gd" id="script"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/bell.ogg" id="ring"]
+
+[sub_resource type="StandardMaterial3D" id="base"]
+albedo_color = Color(0.11, 0.098, 0.08, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.59, 0.46, 0.27, 1)
+metallic = 0.66
+roughness = 0.37
+
+[sub_resource type="CylinderMesh" id="foot"]
+material = SubResource("base")
+top_radius = 0.063
+bottom_radius = 0.066
+height = 0.017
+radial_segments = 24
+rings = 0
+
+[sub_resource type="SphereMesh" id="dome"]
+material = SubResource("brass")
+radius = 0.057
+height = 0.061
+radial_segments = 24
+rings = 10
+
+[sub_resource type="CylinderMesh" id="stem"]
+material = SubResource("brass")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.022
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="cap"]
+material = SubResource("brass")
+top_radius = 0.014
+bottom_radius = 0.015
+height = 0.008
+radial_segments = 24
+rings = 0
+
+[sub_resource type="BoxShape3D" id="hit"]
+size = Vector3(0.15, 0.11, 0.15)
+
+[node name="Bell" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+mesh = SubResource("foot")
+position = Vector3(0, 0.009, 0)
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+mesh = SubResource("dome")
+position = Vector3(0, 0.032, 0)
+
+[node name="Button" type="Node3D" parent="."]
+
+[node name="Stem" type="MeshInstance3D" parent="Button"]
+mesh = SubResource("stem")
+position = Vector3(0, 0.067, 0)
+
+[node name="Cap" type="MeshInstance3D" parent="Button"]
+mesh = SubResource("cap")
+position = Vector3(0, 0.08, 0)
+
+[node name="Use" type="Area3D" parent="."]
+position = Vector3(0, 0.051, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+shape = SubResource("hit")
+
+[node name="Ring" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("ring")
+unit_size = 0.7
+max_distance = 5
+volume_db = -4

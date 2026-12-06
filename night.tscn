@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://night.gd" id="night"]
+[ext_resource type="PackedScene" path="res://train/train.tscn" id="train"]
+[ext_resource type="PackedScene" path="res://outside/outside.tscn" id="outside"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://stall/counter.tscn" id="stall"]
+[ext_resource type="PackedScene" path="res://people/passenger.tscn" id="person"]
+[ext_resource type="AudioStream" path="res://sound/whistle.ogg" id="whistle"]
+[ext_resource type="AudioStream" path="res://sound/paper.ogg" id="paper"]
+[ext_resource type="AudioStream" path="res://sound/drone.ogg" id="drone"]
+[ext_resource type="FontFile" path="res://ui/kalam-latin-400-normal.woff2" id="hand"]
+[ext_resource type="PackedScene" path="res://people/models/Business_Male_07.glb" id="Business_Male_07"]
+[ext_resource type="PackedScene" path="res://people/models/Male_Adult_14.glb" id="Male_Adult_14"]
+[ext_resource type="PackedScene" path="res://people/models/Female_Adult_09.glb" id="Female_Adult_09"]
+[ext_resource type="PackedScene" path="res://people/models/Female_Adult_15.glb" id="Female_Adult_15"]
+[ext_resource type="PackedScene" path="res://people/models/Male_Adult_03.glb" id="Male_Adult_03"]
+[ext_resource type="PackedScene" path="res://people/models/Male_Adult_08.glb" id="Male_Adult_08"]
+[ext_resource type="PackedScene" path="res://people/models/Male_Adult_15.glb" id="Male_Adult_15"]
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="plate"]
+material = SubResource("black")
+size = Vector3(0.34, 0.11, 0.02)
+
+[node name="Night" type="Node3D"]
+script = ExtResource("night")
+stops = Array[String](["Anvarli", "Telkora", "Velkhed", "Navmira", "Dharveli", "Somkira"])
+kms = Array[float]([341.0, 293.0, 229.0, 158.0, 81.0, 0.0])
+orders = Array[NodePath]([NodePath("People/Brother"), NodePath("People/Student"), NodePath("People/Worker"), NodePath("People/Aunt"), NodePath("People/Far")])
+
+[node name="Train" parent="." instance=ExtResource("train")]
+
+[node name="Outside" parent="." node_paths=PackedStringArray("train") instance=ExtResource("outside")]
+train = NodePath("../Train")
+
+[node name="Stall" parent="." instance=ExtResource("stall")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.42, 1.42, 1.285)
+mesh = SubResource("plate")
+
+[node name="Km" type="Label3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+pixel_size = 0.0007
+modulate = Color(0.86, 0.8, 0.66, 1)
+text = "341 km"
+font_size = 96
+outline_size = 0
+
+[node name="Board" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.48, -1.57)
+pixel_size = 0.0021
+modulate = Color(0.86, 0.74, 0.5, 1)
+shaded = true
+text = "uncle's last night"
+font = ExtResource("hand")
+font_size = 110
+outline_size = 0
+
+[node name="TitleCamera" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.12, 1.62, -4.4)
+current = true
+fov = 46.0
+
+[node name="BoardLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -2.1)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 0.5
+omni_range = 1.6
+
+[node name="People" type="Node3D" parent="."]
+
+[node name="Regular" parent="People" instance=ExtResource("person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -1.9)
+body = ExtResource("Business_Male_07")
+shirt = Color(0.75, 0.7, 0.6, 1)
+talk = "your uncle always put too much sugar in"
+
+[node name="Brother" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Male_Adult_03")
+shirt = Color(0.5, 0.33, 0.2, 1)
+start = NodePath("../../Train/Seats/Seat2L")
+wants = "ginger"
+note = "brown coat, the one whos awake. ginger"
+talk = "im just going home"
+
+[node name="Sleeper" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Male_Adult_03")
+shirt = Color(0.48, 0.32, 0.2, 1)
+start = NodePath("../../Train/Seats/Seat4R")
+sitting = "m_sit_chair_breathe_01"
+talk = "mm"
+
+[node name="Student" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Female_Adult_15")
+shirt = Color(0.5, 0.2, 0.2, 1)
+start = NodePath("../../Train/Seats/Seat2R")
+wants = "milk"
+note = "girl by herself in the red top, lots of milk"
+talk = "is it always this slow"
+
+[node name="Aunt" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Female_Adult_09")
+shirt = Color(0.75, 0.68, 0.35, 1)
+start = NodePath("../../Train/Seats/Seat5R")
+wants = "sugar"
+note = "yellow, sat near the doors. sugar"
+talk = "dont look out the window when its dark"
+
+[node name="Worker" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Male_Adult_08")
+shirt = Color(0.25, 0.33, 0.5, 1)
+start = NodePath("../../Train/Seats/Seat4L")
+note = "blue shirt, plain"
+talk = "long day"
+
+[node name="Leaver" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Male_Adult_15")
+shirt = Color(0.35, 0.4, 0.35, 1)
+start = NodePath("../../Train/Seats/Seat5L")
+talk = "this is me"
+
+[node name="Far" parent="People" node_paths=PackedStringArray("start") instance=ExtResource("person")]
+body = ExtResource("Male_Adult_14")
+shirt = Color(0.55, 0.55, 0.52, 1)
+start = NodePath("../../Train/Seats/Seat7L")
+wants = "ginger"
+note = "someone past the doors asked for ginger"
+talk = "its cold back here"
+
+[node name="Whistle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("whistle")
+volume_db = -8.0
+
+[node name="Paper" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("paper")
+volume_db = -8.0
+
+[node name="Drone" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("drone")
+volume_db = -18.0
+autoplay = true
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Words" type="Label" parent="Hud"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -130.0
+offset_right = -200.0
+offset_bottom = -60.0
+theme_override_fonts/font = ExtResource("hand")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="Hud"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 70.0
+theme_override_fonts/font = ExtResource("hand")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Hud"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -60.0
+theme_override_fonts/font = ExtResource("hand")
+theme_override_font_sizes/font_size = 28
+text = "click to start"
+horizontal_alignment = 1
+
+[connection signal="looked_at" from="Player" to="." method="_on_player_looked_at"]
+[connection signal="taken" from="Stall" to="." method="_on_counter_taken"]

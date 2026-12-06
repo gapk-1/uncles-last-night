@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stall/kettle.gd" id="script"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/pour.ogg" id="pour"]
+
+[sub_resource type="StandardMaterial3D" id="aluminium"]
+albedo_color = Color(0.63, 0.62, 0.57, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="dark_metal"]
+albedo_color = Color(0.34, 0.32, 0.28, 1)
+metallic = 0.7
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.22, 0.109, 0.048, 1)
+roughness = 0.77
+
+[sub_resource type="StandardMaterial3D" id="tea"]
+albedo_color = Color(0.52, 0.254, 0.104, 1)
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="body"]
+material = SubResource("aluminium")
+radius = 0.143
+height = 0.231
+radial_segments = 24
+rings = 10
+
+[sub_resource type="CylinderMesh" id="base"]
+material = SubResource("dark_metal")
+top_radius = 0.108
+bottom_radius = 0.107
+height = 0.022
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="lid"]
+material = SubResource("aluminium")
+top_radius = 0.093
+bottom_radius = 0.107
+height = 0.017
+radial_segments = 24
+rings = 0
+
+[sub_resource type="SphereMesh" id="knob"]
+material = SubResource("wood")
+radius = 0.024
+height = 0.026
+radial_segments = 24
+rings = 10
+
+[sub_resource type="CylinderMesh" id="spoutbase"]
+material = SubResource("aluminium")
+top_radius = 0.032
+bottom_radius = 0.052
+height = 0.12
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="spoutneck"]
+material = SubResource("aluminium")
+top_radius = 0.023
+bottom_radius = 0.034
+height = 0.101
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="spouttip"]
+material = SubResource("aluminium")
+top_radius = 0.022
+bottom_radius = 0.024
+height = 0.052
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="spoutmouth"]
+material = SubResource("dark_metal")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.002
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="handleleft"]
+material = SubResource("dark_metal")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.141
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="handleright"]
+material = SubResource("dark_metal")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.141
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="grip"]
+material = SubResource("wood")
+top_radius = 0.021
+bottom_radius = 0.021
+height = 0.184
+radial_segments = 24
+rings = 0
+
+[sub_resource type="CylinderMesh" id="stream"]
+material = SubResource("tea")
+top_radius = 0.003
+bottom_radius = 0.002
+height = 1
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxShape3D" id="hit"]
+size = Vector3(0.34, 0.33, 0.29)
+
+[sub_resource type="AudioStreamPlaylist" id="pour_loop"]
+loop = true
+stream_count = 1
+stream_0 = ExtResource("pour")
+
+[node name="Kettle" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Pot" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("body")
+position = Vector3(0, 0.12, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("base")
+position = Vector3(0, 0.017, 0)
+
+[node name="Lid" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("lid")
+position = Vector3(0, 0.207, 0)
+
+[node name="Knob" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("knob")
+position = Vector3(0, 0.226, 0)
+
+[node name="SpoutBase" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("spoutbase")
+position = Vector3(-0.13, 0.112, 0)
+rotation = Vector3(0, 0, 1.25)
+
+[node name="SpoutNeck" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("spoutneck")
+position = Vector3(-0.205, 0.156, 0)
+rotation = Vector3(0, 0, 0.61)
+
+[node name="SpoutTip" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("spouttip")
+position = Vector3(-0.237, 0.218, 0)
+rotation = Vector3(0, 0, 0.48)
+
+[node name="SpoutMouth" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("spoutmouth")
+position = Vector3(-0.248, 0.242, 0)
+rotation = Vector3(0, 0, 0.48)
+
+[node name="Lip" type="Marker3D" parent="Pot"]
+position = Vector3(-0.248, 0.244, 0)
+
+[node name="HandleLeft" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("handleleft")
+position = Vector3(-0.112, 0.247, 0)
+rotation = Vector3(0, 0, -0.37)
+
+[node name="HandleRight" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("handleright")
+position = Vector3(0.112, 0.247, 0)
+rotation = Vector3(0, 0, 0.37)
+
+[node name="Grip" type="MeshInstance3D" parent="Pot"]
+mesh = SubResource("grip")
+position = Vector3(0, 0.314, 0)
+rotation = Vector3(0, 0, 1.5708)
+
+[node name="Stream" type="MeshInstance3D" parent="."]
+mesh = SubResource("stream")
+visible = false
+cast_shadow = 0
+
+[node name="Use" type="Area3D" parent="."]
+position = Vector3(-0.036, 0.163, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Use"]
+shape = SubResource("hit")
+
+[node name="Pour" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("pour_loop")
+unit_size = 0.7
+max_distance = 5
+volume_db = -8
